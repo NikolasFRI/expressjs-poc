@@ -1,0 +1,27 @@
+{
+  "name": "Node API POC",
+  "version": "1.0.0",
+  "description": "Node API logging, monitoring, performance-testing proof of concept",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NikolasFRI/expressjs-poc.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "homepage": "https://github.com/NikolasFRI/expressjs-poc.git#readme",
+  "dependencies": {
+    "@faker-js/faker": "^8.4.1",
+    "artillery": "^2.0.8",
+    "express": "^4.19.1",
+    "pg": "^8.11.3",
+    "pg-format": "^1.0.4",
+    "prom-client": "^15.1.0",
+    "winston": "^3.12.0",
+    "winston-elasticsearch": "^0.18.0",
+    "winston-loki": "^6.0.8"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.1"
+  }
+}

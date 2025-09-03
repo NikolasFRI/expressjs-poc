@@ -1,0 +1,64 @@
+version: '3'
+
+services:
+
+  db:
+      image: postgres
+      build: .
+      environment:
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: postgres
+        POSTGRES_DB: usersDB
+      volumes:
+        - ./usersdb.sql:/docker-entrypoint-initdb.d/init.sql
+      ports:
+        - "5432:5432"
+      networks:
+        - db_network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: pgadmin4@pgadmin.org
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "5050:80"
+    networks:
+      - db_network
+    depends_on:
+      - db
+    links:
+      - "db:postgres"
+    volumes:
+      - ./servers.json:/pgadmin4/servers.json
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - "./prometheus.yaml:/etc/prometheus/prometheus.yaml"
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yaml'
+    ports:
+      - "9090:9090"
+    networks:
+      - monitoring_network
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "4200:3000"
+    networks:
+      - monitoring_network
+
+  loki:
+     image: grafana/loki:latest
+     ports:
+       - '3100:3100'
+     networks:
+       - monitoring_network
+
+networks:
+  monitoring_network:
+  db_network:

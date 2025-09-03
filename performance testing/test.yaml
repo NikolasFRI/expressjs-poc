@@ -1,0 +1,19 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 60
+      arrivalRate: 10
+
+scenarios:
+  - flow:
+      - get:
+          url: "/users"
+      - post:
+          url: "/users"
+          json:
+            name: "Test Test"
+            email: "test@example.com"
+            age: 30
+
+#artillery run --output test-run-report.json test.yaml
+#artillery report test-run-report.json
